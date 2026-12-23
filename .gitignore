@@ -9,13 +9,19 @@
 *token*
 *secret*
 
-# Build artifacts & downloaded third-party binaries/JARs
-apk/assets/termux/
-apk/build/
-apk/libs/
-apk/tools/
-apk/*.apk
-apk/*.idsig
+# Build artifacts & Gradle caches
+.gradle/
+.kotlin/
+.build-outputs/
+build/
+app/build/
+captures/
+.navigation/
+local.properties
+*.iml
+.idea/
+
+# Packages & archives
 *.apk
 *.aab
 *.xapk
@@ -25,13 +31,8 @@ apk/*.idsig
 *.zip
 *.tar.gz
 
-# Local JADX distribution, runtime data & user files
-/jadx/
-/projects/
-/uploads/
+# Logs & OS files
 server.log
 *.log
-__pycache__/
-*.pyc
 .DS_Store
 Thumbs.db

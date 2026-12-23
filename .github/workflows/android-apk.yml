@@ -1,0 +1,52 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Ensure debug signing keystores exist
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v -keystore debug.keystore \
+              -storepass android -alias androiddebugkey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          mkdir -p app/src/main/assets
+          if [ ! -f app/src/main/assets/rebuild_debug.p12 ]; then
+            keytool -genkeypair -v -storetype PKCS12 -keystore app/src/main/assets/rebuild_debug.p12 \
+              -storepass jadxpatch -alias jadxpatch -keypass jadxpatch \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=JADX Mobile,O=Satyam Pandey,C=IN"
+          fi
+
+      - name: Build Debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload Installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: JADX-Mobile-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk

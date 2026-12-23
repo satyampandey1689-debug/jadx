@@ -1,0 +1,8 @@
+{
+  "name": "JADX Mobile",
+  "description": "Mobile APK, DEX, Smali & JAR decompiler, code editor, search, and APK rebuilder in Kotlin & Jetpack Compose with Hindi & English support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

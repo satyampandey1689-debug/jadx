@@ -28,6 +28,7 @@ local.properties
 *.apkm
 *.dex
 *.jar
+!gradle/wrapper/gradle-wrapper.jar
 *.zip
 *.tar.gz
 
